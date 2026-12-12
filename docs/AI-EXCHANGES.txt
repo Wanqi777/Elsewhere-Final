@@ -1,0 +1,46 @@
+Selected real conversation excerpts
+
+Only final-edition decisions are included. Chinese originals are quoted in the submission; translations and analysis are labeled. The rejected experiment is recorded only as a scope decision.
+
+6. AI narrative: rejecting an irrelevant feature
+
+Before the exchange
+
+User, original excerpt: “这条功能没太看明白？起到一个怎样不可替代的作用了吗？并且灯、植物、风铃都设计的很难看，没有任何美感？以及为什么选这些物件，没有任何关联和缘由。”
+
+Assistant, original excerpt: “摆件为了增加功能而存在，没能表达 Elsewhere。灯、植物、风铃没有充分的选取依据，我已经移除。”
+
+Decision and consequence
+
+What this case demonstrates
+
+7. AI narrative: making the keepsake interactive
+
+Before the exchange
+
+User, original excerpt: “下载的明信片也没有什么新意 能不能产生一点有趣的交互 你可以上网查查调研看 之前不是已经结合项目调研了很多艺术家作品 为什么不借鉴用上”
+
+Assistant, original excerpt: “用户亲手打开的窗，最后成为一张属于这次探索的可互动折页。”
+
+A second revision
+
+User, original: “每扇窗后面的风景不要重复。明信片改成互动折页的交互很好 但是可以请你把互动这页做的好看一点吗”
+
+What changed in the model
+
+8. AI narrative: correcting the claim and limiting scope
+
+Questioning an overstatement
+
+User, original: “『数据生成体验』的关系已经做出来了吗？”
+
+Assistant, original excerpt: “做出来了一部分，但我刚才说得过满了。更准确地说：目前是『数据保存和重现你的操作』，还没有做到『数据持续改变这个世界』。”
+
+Trying an alternative, then declining it
+
+User, original: “算了吧不要加这些了”
+
+User, final scope excerpt: “那就以之前的期末版为准，继续补全Google Doc里的最新版截图、设计说明、数据逻辑和真实AI迭代记录，并更新源码和GitHub链接，不要再加新功能。”
+
+Transferable insight
+
