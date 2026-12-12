@@ -1,0 +1,1 @@
+Actual browser captures of the published final edition, December 11, 2026. The accompanying figures are labeled composites/diagrams. Resize/reload check: first-window left 179px, top 48px, width 378px, height 127px before and after reload. Tests were assistant-run functional checks, not a participant study. The rejected footsteps/weather experiment is excluded.
