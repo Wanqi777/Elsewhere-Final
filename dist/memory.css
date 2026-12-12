@@ -1,0 +1,16 @@
+/* Quiet edition: the scene leads; instructions live in the field guide. */
+.topline,.keyboard-hint,#footerThought,.outside-eyebrow,.outside-copy>.eyebrow{display:none!important}
+.intro{left:50%;top:38%;transform:translateX(-50%);text-align:center;width:90%;max-width:700px}
+.intro h1{font-family:Georgia,serif;font-size:clamp(38px,5vw,76px);font-weight:400;line-height:1.1;letter-spacing:-.035em;margin-bottom:24px}
+.intro h1 em{font-weight:400}.intro>p:not(.eyebrow){font-size:13px;color:#c4cdbd;margin-bottom:30px}
+.primary-action{border:0;border-bottom:1px solid #b7c6a7;border-radius:0;background:transparent;padding:10px 2px;font-size:13px}
+.primary-action:hover{background:transparent;color:#fff;border-color:#fff}
+
+.bottom-bar{justify-content:space-between}.progress-status{opacity:.65}.guide-button{font-size:0}.guide-button .help-symbol{font-size:12px}
+.outside-copy>h2{font-family:Georgia,serif;font-size:clamp(32px,5vw,65px);font-weight:400;letter-spacing:-.025em}
+.window-caption{opacity:0}.forest-window:hover .window-caption{opacity:1}
+@media(max-width:600px){.intro{left:50%;top:38%;max-width:90%}.intro h1{font-size:44px}.intro>p:not(.eyebrow){font-size:12px}.progress-status{font-size:8px}.outside-copy{max-width:85%}}
+.fold-preview{position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;padding:0;border:0;background:#d4d8cb;color:#33473b;overflow:hidden}
+.fold-preview::backdrop{background:#111d17}.fold-preview nav{height:58px;padding:0 30px;display:flex;align-items:center;justify-content:space-between;background:#1b2c22;color:#e7e9de}
+.fold-preview nav button{border:0;background:transparent;color:inherit;font:12px Arial,sans-serif;padding:9px 0;cursor:pointer}.fold-preview nav .fold-save{border-bottom:1px solid #acb99f}.fold-preview nav button:focus-visible{outline:2px solid #d5e1c5;outline-offset:5px}
+.fold-preview iframe{border:0;width:100%;height:calc(100% - 58px);display:block}

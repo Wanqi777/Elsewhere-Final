@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111714">
+  <meta name="description" content="Draw a small window. Let a little outside in. An atmospheric, interactive forest room by Wanqi Wu.">
+  <title>Elsewhere — A Place That Remembers</title>
+  <link rel="preload" as="image" href="assets/forest-canopy.webp">
+  <link rel="stylesheet" href="assets/bootstrap.min.css">
+  <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="memory.css">
+</head>
+<body data-phase="room" data-count="0" data-audio="on" data-audio-state="waiting">
+  <a class="skip-link" href="#openWindow">Skip to open a window</a>
+  <header class="navbar topbar">
+    <a class="navbar-brand wordmark" href="index.html" aria-label="Elsewhere home">elsewhere<sup>°</sup></a>
+    <p class="topline"><i></i> AN EXPERIMENT IN FINDING A WAY OUT</p>
+    <div class="sound-controls">
+      <button id="soundToggle" class="btn text-button sound-button" aria-pressed="true" aria-label="Turn sound off" title="Sound is on. Playback starts with your first click or drag.">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4 5 9H2v6h3l6 5V4Z"/><path class="sound-waves" d="M15 8c3 2 3 6 0 8m3-11c5 4 5 10 0 14"/></svg>
+        <span id="soundLabel">SOUND ON</span>
+      </button>
+      <button id="mixToggle" class="btn mix-toggle" aria-label="Sound settings" aria-expanded="false" aria-controls="mixer">≡</button>
+      <aside id="mixer" class="mixer" aria-label="Sound settings" hidden>
+        <p class="eyebrow">A LITTLE ATMOSPHERE</p>
+        <label for="volume">Volume <output id="volumeValue">35%</output></label>
+        <input id="volume" class="form-range" type="range" min="0" max="70" value="35">
+        <p>Rain, wind, soft footsteps.<br>Made here. No music track.</p>
+        <button id="closeMixer" class="btn text-button">Close settings</button>
+      </aside>
+    </div>
+  </header>
+
+  <main id="experience" aria-label="A room of forest windows">
+    <section id="room" class="room" aria-label="Window drawing area">
+      <div class="room-haze" aria-hidden="true"></div>
+      <div class="grain" aria-hidden="true"></div>
+      <div class="floor" aria-hidden="true"></div>
+      <div id="stage" class="stage" aria-label="Hold and drag on empty space to draw a window">
+        <div id="windowLayer" class="window-layer"></div>
+        <div id="drawing" class="drawing" hidden><span class="draw-cross">+</span><span class="draw-label">LET THE OUTSIDE IN</span></div>
+        <div class="intro" id="intro">
+          
+          <h1>Let the <em>outside</em> in.</h1>
+          <p>One opening is enough to begin.</p>
+          <button id="openWindow" class="btn primary-action">Open a window</button>
+          
+        </div>
+        <div id="walker" class="walker" aria-hidden="true">
+          <svg viewBox="0 0 36 90">
+            <ellipse cx="18" cy="10" rx="5.4" ry="7"/>
+            <path class="body" d="M16 19q-7 8-6 25l8 5 7-5q-1-16-6-25Z"/>
+            <path class="arm left-arm" d="M14 23 7 41l2 10"/>
+            <path class="arm right-arm" d="m21 24 6 15-3 13"/>
+            <path class="leg left-leg" d="m15 47-2 20-3 18 8 1"/>
+            <path class="leg right-leg" d="m21 47 2 20 3 18 7 1"/>
+          </svg>
+          <span></span>
+        </div>
+      </div>
+      <nav id="windowDock" class="window-dock" aria-label="Reopen tucked-away windows"></nav>
+      <div class="room-tools">
+        <button id="addWindow" class="btn quiet-button" hidden><span aria-hidden="true">＋</span> Another opening <kbd>N</kbd></button>
+        <button id="resetRoom" class="btn icon-button" aria-label="Reset the room" title="Reset the room">↺</button>
+      </div>
+    </section>
+
+    <section id="outside" class="outside" aria-labelledby="outsideTitle" hidden>
+      <img id="outsideImage" src="assets/forest-path.webp" alt="A wet woodland path disappearing into soft mist">
+      <div class="outside-shade"></div>
+      <canvas id="rain" class="rain" aria-hidden="true"></canvas>
+      <div class="outside-copy">
+        <p class="eyebrow" id="outsideEyebrow">YOU FOUND YOUR WAY</p>
+        <h2 id="outsideTitle">You were never<br>meant to stay inside.</h2>
+        
+        <div class="outside-actions">
+          <button id="returnRoom" class="btn return-button">Return to the room <span aria-hidden="true">↙</span></button>
+          <button id="keepMoment" class="btn text-button">Fold this place</button>
+        </div>
+      </div>
+      
+    </section>
+  </main>
+
+  <footer class="bottom-bar">
+    <div class="footer-start">
+      <button class="btn text-button guide-button" data-bs-toggle="modal" data-bs-target="#guideModal"><span class="help-symbol">?</span> HOW TO FIND A WAY</button>
+      <a class="design-link" href="design.html">ABOUT THE EXPERIMENT ↗</a>
+    </div>
+    <div class="progress-status" role="status" aria-live="polite">
+      <span id="progressLabel">OPENINGS DISCOVERED</span>
+      <span id="progressDots" class="progress-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      <span id="progressCount">0 / 5</span>
+    </div>
+    <p id="footerThought">A LITTLE PATIENCE OPENS THINGS.</p>
+  </footer>
+
+  <div class="modal fade" id="guideModal" tabindex="-1" aria-labelledby="guideTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered"><div class="modal-content guide-content">
+      <div class="modal-header"><span class="badge">A SMALL FIELD GUIDE</span><button class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close guide"></button></div>
+      <div class="modal-body">
+        <h2 id="guideTitle">There isn't a wrong way.</h2>
+        <ol class="guide-steps">
+          <li><strong>Make an opening.</strong><span>Hold and drag on empty space. Or use “Open a window” / the N key.</span></li>
+          <li><strong>Let it settle.</strong><span>Drag a title bar to move, or its lower-right corner to resize. Tuck a window away with the yellow dot; reopen it from the bottom dock.</span></li>
+          <li><strong>Step through.</strong><span>Click a landscape, the green dot, or the doorway. Escape brings you back.</span></li>
+        </ol>
+        <div class="key-guide"><span><kbd>N</kbd> New window</span><span><kbd>M</kbd> Sound</span><span><kbd>Esc</kbd> Return</span></div>
+        <label class="motion-option"><input class="form-check-input" type="checkbox" id="reduceMotion"> Gentle mode — less motion, no falling rain</label>
+        <p class="guide-note">Sound is on. Playback begins with your first click or drag. Press M to mute every sound.</p>
+      </div>
+      <div class="modal-footer"><button class="btn primary-action" data-bs-dismiss="modal">Back to exploring ↗</button></div>
+    </div></div>
+  </div>
+  <div class="toast-container feedback-stack">
+    <div id="feedbackToast" class="toast" role="status" aria-live="polite" aria-atomic="true">
+      <div class="toast-body"><span id="feedbackMessage"></span><button class="btn-close btn-close-white" data-bs-dismiss="toast" aria-label="Dismiss"></button></div>
+    </div>
+  </div>
+  <p id="screenReaderStatus" class="visually-hidden" role="status" aria-live="polite"></p>
+  <noscript><div class="no-script">This spatial experience uses JavaScript. You can still <a href="design.html">read the design and view the forest images</a>.</div></noscript>
+  <script src="assets/bootstrap.bundle.min.js"></script>
+  <script src="sound.js"></script>
+  <script src="app.js"></script>
+  <script src="postcard.js"></script>
+  <script src="memory.js"></script>
+</body>
+</html>

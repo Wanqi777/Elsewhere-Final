@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Elsewhere — Source</title><link rel="stylesheet" href="notes.css"></head>
+<body>
+<nav class="notes-nav" aria-label="Project navigation"><a href="index.html">elsewhere°</a><a href="design.html">Design & process ↗</a></nav>
+<main>
+<p class="eyebrow">A working frontend, with its decisions visible</p>
+<h1>Behind the windows.</h1>
+<p>HTML holds semantic structure. CSS defines the room and frame system. JavaScript connects pointer gestures, scene state, focus, and the original procedural soundscape.</p>
+<p><a href="https://github.com/Wanqi777/Elsewhere-Final">GitHub repository</a></p><div class="actions"><a href="elsewhere-source.zip" download>Download complete source ↓</a><a href="design.html">Read the design decisions</a></div>
+<div class="source-tools" role="group" aria-label="Choose a source file">
+<button data-file="index.html" aria-pressed="true">HTML structure</button>
+<button data-file="styles.css" aria-pressed="false">CSS presentation</button>
+<button data-file="app.js" aria-pressed="false">Interaction states</button>
+<button data-file="sound.js" aria-pressed="false">Sound design</button>
+<button data-file="memory.js" aria-pressed="false">Layout persistence</button>
+<button data-file="postcard.js" aria-pressed="false">Interactive fold</button>
+<button data-file="memory.css" aria-pressed="false">Final edition styling</button>
+</div>
+<p id="sourceStatus" class="status" role="status">index.html</p>
+<pre id="sourceCode" tabindex="0" aria-label="Source code">Loading source…</pre>
+<p class="note">All images and Bootstrap files are included locally. Unzip, run <code>python3 -m http.server 8000</code> in the extracted folder, and open <code>http://127.0.0.1:8000</code>; no API key or build step is needed. This source viewer uses an HTTP server.</p>
+</main><footer>Original implementation in collaboration with AI. The reference concept is credited in the design notes.</footer>
+<script>
+const buttons=Array.from(document.querySelectorAll('[data-file]'));let request=0;
+async function showSource(file){
+const id=++request;document.getElementById('sourceStatus').textContent=file;
+buttons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.file===file)));
+try{const response=await fetch(file);if(!response.ok)throw new Error('Unavailable');const code=await response.text();if(id===request)document.getElementById('sourceCode').textContent=code;}
+catch(error){document.getElementById('sourceCode').textContent='Use an HTTP server for this viewer, or download the complete project to inspect its files.';}
+}
+buttons.forEach(button=>button.onclick=()=>showSource(button.dataset.file));showSource('index.html');
+</script></body></html>
