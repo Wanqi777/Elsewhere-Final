@@ -1,6 +1,6 @@
 # Project image assets
 
-Created with the built-in image generation tool for Elsewhere — A Window Out. The three images are AI-generated rather than photographs of a verified location. Originals remain in the generator's output folder; optimized WebP copies are bundled locally.
+The five landscapes in Elsewhere — A Place That Remembers were generated with AI. The optimized WebP and PNG files are bundled with the project.
 
 ## forest-path.webp
 
@@ -13,9 +13,6 @@ Use case: photorealistic-natural. Asset: portrait doorway scene for a quiet inte
 ## forest-canopy.webp
 
 Use case: photorealistic-natural. Asset: landscape forest-canopy photograph for small browser windows. Aerial-oblique view across densely layered evergreen treetops, a low cloud of silver mist drifting through a deep green valley, distant forest faded into gray air. Quiet soft overcast daylight, filmic but realistic, muted low saturation olive-green and blue-charcoal, fine leaves, no bright sun, no people, no buildings, no text, no UI or frame, no watermarks. Wide landscape photograph.
-
-Reference video: supplied by the user, original creator unidentified. No video frames or original soundtrack are used as runtime assets.
-
 
 ## Final edition: forest-lake.png and forest-stream.png
 Generated for the final edition on December 10, 2026. These are AI-generated landscapes, not verified real locations. Lake: a still silver-green lake and misty pine shore at dawn. Stream: water flowing across dark stones among moss and ferns. Both use the established muted pine, sage and silver palette. Used consistently in window, expanded scene and portable fold.

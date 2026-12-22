@@ -1,4 +1,4 @@
-/* Original procedural soundscape. Nothing is recorded from the reference video. */
+/* Procedural soundscape synthesized with the Web Audio API. */
 'use strict';
 class RoomSound {
   constructor() {

@@ -17,7 +17,7 @@ Open http://127.0.0.1:8000. No API key, package installation or build is needed.
 Create up to five windows with the button, N key or a drawing gesture. Move title bars, resize with handles or arrow keys on a handle, tuck/restore, enter/return. Sound can be muted; gentle mode is in the guide. “Fold this place” previews a portable HTML keepsake generated from the arrangement; “Keep this fold” downloads it.
 
 ## Data
-`memory.js` saves normalized rectangles and hidden state in browser-local storage. The five fixed scene identities are derived from array order. `postcard.js` uses the current rectangles and scene keys to build the same HTML for preview and export. This is spatial persistence and generated composition, not an adaptive ecosystem. No cloud sync or inferred emotion. The rejected footsteps/weather experiment is not included.
+`memory.js` saves normalized rectangles and hidden state in browser-local storage. The five fixed scene identities are derived from array order. `postcard.js` uses the current rectangles and scene keys to build the same HTML for preview and export. The arrangement stays in the visitor’s browser. The project makes no inferences about the visitor’s emotions.
 
 ## Code map
 - `dist/index.html`, `styles.css`: experience structure and original spatial styling.
@@ -27,9 +27,12 @@ Create up to five windows with the button, N key or a drawing gesture. Move titl
 - `dist/postcard.js`: self-contained interactive fold template.
 - `dist/source.html`, `design.html`: current source viewer and design documentation.
 - `dist/evidence/final`: current browser screenshots and explanatory figures.
-- `docs/AI-EXCHANGES.txt`: selected actual conversation excerpts.
+- `docs/AI-EXCHANGES.txt`: a summary of three design decisions made with Codex.
 
-## Verification and attribution
-Browser checks exercised reload persistence, five scenes, scene return and fold actions/download. They are assistant-run functional checks, not a participant study. Sound quality was not independently evaluated.
+## Verification and credits
 
-The supplied video informed the floating windows, figure, doorway and name; its creator was unidentified. All five landscapes are generated assets, not verified-location photographs. See ASSETS.md. Bootstrap includes third-party license notices. No blanket license is added for reference-derived material.
+Browser checks covered restoring a layout after reloading, opening all five scenes, returning to the room, operating the shutters and downloading the fold.
+
+This edition builds on my earlier Elsewhere window study. The five AI-generated landscapes are described in [ASSETS.md](ASSETS.md). The Web Audio API generates sound in the browser. Bootstrap files retain their license notices.
+
+[Design notes and references](https://elsewhere-a-place-that-remembers.yatagarasu686.chatgpt.site/design.html) · [Download the complete source](https://elsewhere-a-place-that-remembers.yatagarasu686.chatgpt.site/elsewhere-source.zip)

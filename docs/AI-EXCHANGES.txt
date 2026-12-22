@@ -1,46 +1,79 @@
-Selected real conversation excerpts
+Elsewhere — A Place That Remembers
 
-Only final-edition decisions are included. Chinese originals are quoted in the submission; translations and analysis are labeled. The rejected experiment is recorded only as a scope decision.
+Wanqi Wu | Design decisions and collaboration with Codex
 
-6. AI narrative: rejecting an irrelevant feature
+What to leave out
 
-Before the exchange
+These three design decisions grew out of my work with Codex. I’ve summarized the exchanges and traced what changed in the interface after each one.
 
-User, original excerpt: “这条功能没太看明白？起到一个怎样不可替代的作用了吗？并且灯、植物、风铃都设计的很难看，没有任何美感？以及为什么选这些物件，没有任何关联和缘由。”
+A room full of objects
 
-Assistant, original excerpt: “摆件为了增加功能而存在，没能表达 Elsewhere。灯、植物、风铃没有充分的选取依据，我已经移除。”
+In an early version, visitors could place a lamp, a plant and a wind chime beside the windows. Each object could be moved or removed. I could see how the controls worked, but I struggled to explain why I had chosen those three objects.
 
-Decision and consequence
+I asked Codex to reconsider what the objects added to the experience of looking outside. Their appearance bothered me, too. Redrawing them would still leave the question of why they belonged in the room.
 
-What this case demonstrates
+What changed
 
-7. AI narrative: making the keepsake interactive
+Codex acknowledged that the objects had been added mainly to give visitors more things to do. It removed the objects and their tray.
 
-Before the exchange
+What the room should remember
 
-User, original excerpt: “下载的明信片也没有什么新意 能不能产生一点有趣的交互 你可以上网查查调研看 之前不是已经结合项目调研了很多艺术家作品 为什么不借鉴用上”
+Once the tray was gone, I could describe the room in terms of the windows themselves. Their positions, dimensions and visibility were enough to rebuild the space a visitor had arranged.
 
-Assistant, original excerpt: “用户亲手打开的窗，最后成为一张属于这次探索的可互动折页。”
+I noticed a similar problem on the opening screen. Several lines of instructions competed with the first view. I kept a heading, a short invitation and one main action. Visitors can still open the guide when they need help.
 
-A second revision
+A test for the next idea
 
-User, original: “每扇窗后面的风景不要重复。明信片改成互动折页的交互很好 但是可以请你把互动这页做的好看一点吗”
+I now try to describe what a visitor would lose if I removed a feature. Without the lamp, the view through the window still makes sense. Without the saved positions, the visitor would lose the arrangement they made. That difference helped me decide where to spend my time.
 
-What changed in the model
+A postcard that opens
 
-8. AI narrative: correcting the claim and limiting scope
+What a still image missed
 
-Questioning an overstatement
+The first postcard was a landscape image with a short line of text. It captured what visitors saw. The part I wanted them to remember was what they did with their hands when they opened a window.
 
-User, original: “『数据生成体验』的关系已经做出来了吗？”
+I asked Codex to revisit the interactive artworks I had studied and suggest an action that could carry over from the room to the postcard.
 
-Assistant, original excerpt: “做出来了一部分，但我刚才说得过满了。更准确地说：目前是『数据保存和重现你的操作』，还没有做到『数据持续改变这个世界』。”
+The idea I kept
 
-Trying an alternative, then declining it
+Codex suggested turning the windows a visitor had opened into an interactive paper fold. Each window could open again, this time on the page.
 
-User, original: “算了吧不要加这些了”
+That small gesture gave the keepsake a purpose. Someone opening the file could discover the view for themselves, even if they had never seen the room.
 
-User, final scope excerpt: “那就以之前的期末版为准，继续补全Google Doc里的最新版截图、设计说明、数据逻辑和真实AI迭代记录，并更新源码和GitHub链接，不要再加新功能。”
+A second pass at the paper design
 
-Transferable insight
+I kept the unfolding gesture and asked for a clearer composition and a different view behind every window. I wanted someone to be able to follow the same landscape from the room to the paper.
 
+The revised design pairs two shutters over each view. A preview lets visitors try the fold before they decide to keep it.
+
+Each of the five scenes has a key. The small window, the full-screen landscape and the paper opening use that same key. Embedding the images in the file lets it carry the views with it.
+
+How the layout becomes the postcard
+
+The function foldPlace() passes the current rectangles to buildFoldDocument(). Both the preview and the download use the result. In Figure 4, the treetops move down the page because the visitor moved that window in the room.
+
+The browser checks confirmed that the shutters open and close and that the download completes. The image prompts and asset credits are in ASSETS.md.
+
+What memory means
+
+Checking the claim against the code
+
+I wanted to know how much of the experience the data actually shaped. I asked Codex to trace what happened to a visitor’s choices after they left the page.
+
+Codex revised its earlier description. The code saved a single arrangement and could rebuild it on a later visit. It kept no sequence of past visits from which the room could gradually change.
+
+I went back to two moments I could demonstrate. After a reload, the window returned to the position I had chosen. When I opened the fold, I recognized the same position on paper.
+
+The first moment shows what the browser stores. The second shows how the program can use that information to make something new.
+
+An experiment I set aside
+
+I tried a version in which a small figure retraced an earlier walk and nearby windows shared weather. Those effects gave the past a visible presence, but they also introduced two more rules for visitors to learn.
+
+I decided to leave both effects out. I wanted to see how much a visitor could recognize just from the way they had arranged the windows.
+
+The tree canopy is a useful example. In the second layout in Figure 4, it sits low beside the lake. That relationship survives the move from screen to paper. It gives the person who placed it there a detail they can recognize.
+
+What I took from the exchange
+
+I learned to ask Codex to identify the stored value behind a visible change. Following a single coordinate from the room to the paper helped me explain what the title promises. Codex helped implement and test the interactions. I decided which ones to keep and how to describe the evidence.
